@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Blockchain Intelligence — Top Counterparties</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>Blockchain Intelligence — Top Counterparties</header>
+  <main class="container">
+    <section class="card">
+      <div class="grid">
+        <div class="col-3">
+          <label>Address</label>
+          <input id="address" placeholder="0xABC... or any address" />
+          <div class="muted">We'll infer the 'other party' per transaction.</div>
+        </div>
+        <div class="col-1">
+          <label>Direction</label>
+          <select id="direction">
+            <option value="both" selected>Both</option>
+            <option value="inbound">Inbound</option>
+            <option value="outbound">Outbound</option>
+          </select>
+        </div>
+        <div class="col-1">
+          <label>Currency</label>
+          <select id="currency"><option value="">All</option></select>
+        </div>
+        <div class="col-1">
+          <label>Since (ISO)</label>
+          <input id="since" type="datetime-local" />
+        </div>
+        <div class="col-1">
+          <label>Until (ISO)</label>
+          <input id="until" type="datetime-local" />
+        </div>
+        <div class="col-1 row">
+          <button id="runBtn">Run</button>
+          <span id="error" class="error"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Top 10 Counterparties</h3>
+      <canvas id="barChart"></canvas>
+    </section>
+
+    <section class="card">
+      <h3>Details</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Counterparty</th>
+            <th>Label</th>
+            <th>Type</th>
+            <th>Tx Count</th>
+            <th>Inbound Sum</th>
+            <th>Outbound Sum</th>
+            <th>Currency</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr class="muted-row"><td colspan="7" class="center">No results</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <script src="./script.js"></script>
+</body>
+</html>
